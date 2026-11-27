@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from . import song as S
 from .arrange import Arrangement, Part
 from .instruments import DRUMS, Instrument
-from .theory import Pitch, key_alterations, major_key_fifths, parse_pitch
+from .theory import Pitch, key_alterations, major_key_fifths, parse_pitch, simplify
 
 TYPES = {16: ("whole", 0), 12: ("half", 1), 8: ("half", 0), 6: ("quarter", 1), 4: ("quarter", 0),
          3: ("eighth", 1), 2: ("eighth", 0), 1: ("16th", 0)}
@@ -19,6 +19,7 @@ class NItem:
     dur: int
     pitches: list[Pitch] = field(default_factory=list)   # записанная высота (или позиция ударных)
     heads: list[str] = field(default_factory=list)       # normal | x | circle-x
+    parens: list[bool] = field(default_factory=list)     # головка в скобках (ghost note)
     drums: list[str] = field(default_factory=list)
     accidentals: list[str | None] = field(default_factory=list)  # sharp|flat|natural|double-sharp|flat-flat
     tie_start: bool = False
@@ -184,16 +185,20 @@ def notate(arr: Arrangement, part: Part) -> NPart:
             for k, (p, d) in enumerate(segs):
                 it = NItem(p, d)
                 if inst.is_drums:
-                    for dk in sorted(e.drums, key=lambda x: parse_pitch(DRUMS[x][0]).diatonic):
+                    # обычный удар важнее «призрачного» на той же линии
+                    for dk in sorted(e.drums, key=lambda x: (parse_pitch(DRUMS[x][0]).diatonic, x == "ghost")):
                         dp = parse_pitch(DRUMS[dk][0])
                         if dp in it.pitches:
                             continue
                         it.pitches.append(dp)
                         it.heads.append(DRUMS[dk][1])
+                        it.parens.append(dk == "ghost")
                         it.drums.append(dk)
                 else:
-                    it.pitches = [pc.transpose(*inst.written_from_concert) for pc in e.pitches]
+                    # двойные (и тройные) знаки после транспозиции заменяем энгармонически
+                    it.pitches = [simplify(pc.transpose(*inst.written_from_concert)) for pc in e.pitches]
                     it.heads = ["normal"] * len(it.pitches)
+                    it.parens = [False] * len(it.pitches)
                 it.tie_start = k < len(segs) - 1 or (e.start + e.dur > b1 and k == len(segs) - 1)
                 it.tie_stop = k > 0 or (e.start < b0 and k == 0)
                 it.art = e.art if k == 0 and not it.tie_stop and not inst.is_drums else None

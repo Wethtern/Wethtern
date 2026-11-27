@@ -359,6 +359,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>
@@ -450,6 +451,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>
@@ -592,6 +594,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>
@@ -812,6 +815,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>
@@ -903,6 +907,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>
@@ -1308,6 +1313,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>
@@ -1399,6 +1405,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>
@@ -1541,6 +1548,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>
@@ -1761,6 +1769,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>
@@ -1852,6 +1861,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
       </note>
       <note>

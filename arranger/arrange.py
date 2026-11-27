@@ -136,7 +136,7 @@ def harmony_rhythm(style: str, bar: int, nchords: int) -> list[tuple[int, int, s
     two = nchords == 2
     if style == "swing":
         if bar == 15:
-            return [(0, 16, "accent", 0)]
+            return [(0, 8, "tenuto", 0), (8, 8, "accent", 1)] if two else [(0, 16, "accent", 0)]
         if bar < 8:  # A: длинные «подушки»
             if bar == 7:
                 return [(0, 8, "tenuto", 0)] if not two else [(0, 8, "tenuto", 0), (8, 6, "tenuto", 1)]
@@ -148,7 +148,7 @@ def harmony_rhythm(style: str, bar: int, nchords: int) -> list[tuple[int, int, s
         return [(2, 2, "accent", 0), (8, 8, "tenuto", 0)]
     # funk: короткие синкопированные «стэбы» на сетке шестнадцатых
     if bar == 15:
-        return [(0, 4, "marcato", 0)]
+        return [(0, 4, "marcato", 0), (8, 4, "marcato", 1)] if two else [(0, 4, "marcato", 0)]
     if two:
         return [(0, 2, "staccato", 0), (3, 1, "accent", 0), (8, 2, "staccato", 1),
                 (11, 1, "accent", 1), (14, 2, "staccato", 1)]
@@ -246,9 +246,11 @@ def build_bass(arr: Arrangement, part: Part) -> None:
             bar = b // 4
             chord = arr.chord_at(pos)
             if bar == S.BARS - 1:
-                if b % 4 == 0:
+                two = len(arr.chords[bar]) == 2
+                if b % 4 == 0 or (two and b % 4 == 2):
                     p = fit(pitch_with_step_near(chord.bass_step, chord.bass_alter, prev), lo, hi)
-                    part.events.append(Event(pos, 16, (p,), "accent", VEL_BASS))
+                    part.events.append(Event(pos, 8 if two else 16, (p,), "accent", VEL_BASS))
+                    prev = p.midi
                 continue
             starts_chord = pos == 0 or arr.chord_at(pos - 4) is not chord or (pos % 8 == 0 and len(arr.chords[bar]) == 2)
             next_new = (b + 1 < beats) and (arr.chord_at(pos + 4) is not chord)
@@ -278,7 +280,7 @@ def build_bass(arr: Arrangement, part: Part) -> None:
     for bar in range(S.BARS):
         segs = arr.chords[bar]
         if bar == S.BARS - 1:
-            pat = [(0, 4, "R", "marcato", 0)]
+            pat = [(0, 4, "R", "marcato", 0)] + ([(8, 4, "R", "marcato", 1)] if len(segs) == 2 else [])
         elif len(segs) == 2:
             pat = double
         else:
@@ -304,7 +306,7 @@ DRUM_VEL = {"kick": 84, "snare": 92, "ghost": 38, "hh": 62, "hhopen": 70, "hhped
             "ride": 72, "crash": 90, "tom": 85, "floortom": 85}
 
 
-def drum_hits(style: str, bar: int) -> dict[int, list[str]]:
+def drum_hits(style: str, bar: int, two_chords: bool = False) -> dict[int, list[str]]:
     hits: dict[int, list[str]] = {}
 
     def add(pos, *ks):
@@ -313,6 +315,8 @@ def drum_hits(style: str, bar: int) -> dict[int, list[str]]:
     last = S.BARS - 1
     if bar == last:
         add(0, "crash", "kick")
+        if two_chords:  # второй аккорд финального такта — тоже с ударом
+            add(8, "crash", "kick")
         return hits
     if style == "swing":
         fill = bar in (7,)
@@ -357,13 +361,13 @@ def drum_hits(style: str, bar: int) -> dict[int, list[str]]:
 
 def build_drums(arr: Arrangement, part: Part) -> None:
     for bar in range(S.BARS):
-        hits = drum_hits(arr.style, bar)
+        hits = drum_hits(arr.style, bar, len(arr.chords[bar]) == 2)
         poss = sorted(hits)
         for i, pos in enumerate(poss):
             nxt = poss[i + 1] if i + 1 < len(poss) else S.BAR_LEN
             dur = nxt - pos
-            if bar == S.BARS - 1:
-                dur = S.BAR_LEN if arr.style == "swing" else 4
+            if bar == S.BARS - 1 and arr.style == "funk":
+                dur = 4
             vel = max(DRUM_VEL[k] for k in hits[pos])
             art = "accent" if "snare" in hits[pos] and arr.style == "funk" else None
             part.events.append(Event(bar * S.BAR_LEN + pos, dur, (), art, vel, tuple(hits[pos])))

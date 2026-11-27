@@ -260,6 +260,17 @@ class Engraver:
                 c.ellipse(-sp * 0.5, -sp * 0.17, sp * 0.5, sp * 0.17, stroke=0, fill=1)
         c.restoreState()
 
+    def parens(self, x, y):
+        """Скобки вокруг головки — тихий («призрачный») удар."""
+        sp, c = self.sp, self.c
+        c.setLineWidth(sp * 0.14)
+        for d in (-1, 1):
+            p = c.beginPath()
+            x0 = x + d * sp * 0.95
+            p.moveTo(x0, y + sp * 0.75)
+            p.curveTo(x0 + d * sp * 0.4, y + sp * 0.35, x0 + d * sp * 0.4, y - sp * 0.35, x0, y - sp * 0.75)
+            c.drawPath(p, stroke=1, fill=0)
+
     def rest(self, dur, x, yb, full=False):
         sp, c = self.sp, self.c
         mid = yb + 2 * sp
@@ -539,6 +550,8 @@ class SystemDrawer:
                 kind = it.heads[head_kind]
                 self._ledgers(h, yb)
                 e.notehead(h.x, h.y, kind, filled, whole)
+                if it.parens and it.parens[head_kind]:
+                    e.parens(h.x, h.y)
                 acc = it.accidentals[head_kind] if it.accidentals else None
                 if acc:
                     e.accidental(acc, h.x - sp * 0.85, h.y)

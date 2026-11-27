@@ -284,5 +284,86 @@ class Bundle(unittest.TestCase):
                 self.assertTrue(any(n.endswith(req) for n in names), req)
 
 
+class Regressions(unittest.TestCase):
+    """Исправления после ревью: финальный такт с двумя аккордами, A#7, пустой аккорд, ghost notes."""
+
+    def test_second_chord_of_last_bar_sounds(self):
+        chords = list(S.DEFAULT_CHORDS)
+        chords[15] = "Bb6 Eb7"
+        eb7 = {3, 7, 10, 1, 5}  # Eb G Bb Db (+F)
+        for style in STYLES:
+            for _, lineup, _ in CASES:
+                with self.subTest(style=style, lineup=len(lineup)):
+                    arr = arrange(chords, style, lineup)
+                    for p in arr.parts:
+                        if p.role in ("harmony", "bass"):
+                            third_beat = [e for e in p.events if e.start == 15 * 16 + 8]
+                            self.assertTrue(third_beat, f"{p.id}: нет звука на 3-й доле такта 16")
+                            self.assertIn(third_beat[0].pitches[0].pc, eb7)
+                            self.assertFalse([e for e in p.events if e.start < 248 < e.start + e.dur],
+                                             f"{p.id}: первый аккорд не должен тянуться через 3-ю долю")
+                    self.assertTrue(any(e.start == 248 for e in arr.part("drs").events))
+                    self.assertTrue(any(e.start == 248 for e in arr.part("tba").events))
+                    data = score_xml(arr)
+                    self.assertIn(b"<root-step>E</root-step>", data)
+
+    def test_last_bar_single_chord_unchanged(self):
+        arr = arrange(None, "swing", FULL)
+        self.assertEqual([(e.start, e.dur) for e in arr.part("tba").events if e.start >= 240], [(240, 16)])
+
+    def test_sharp_roots_export_everywhere(self):
+        """Все корни (в т.ч. A#, D#, G#, B#, E#, Cb, Fb) × все типы → MusicXML и PDF всех партий."""
+        from arranger.theory import QUALITIES
+        roots = ["C", "C#", "Db", "D", "D#", "Eb", "E", "E#", "Fb", "F", "F#", "Gb", "G", "G#",
+                 "Ab", "A", "A#", "Bb", "B", "B#", "Cb"]
+        quals = [q for q in QUALITIES if q != "maj"]
+        combos = [r + q for r in roots for q in quals]
+        for start in range(0, len(combos), 16):
+            chunk = (combos[start:start + 16] + S.DEFAULT_CHORDS)[:16]
+            chunk[14] = f"{chunk[14]} {chunk[13]}/{roots[start % len(roots)]}"
+            arr = arrange(chunk, "funk", FULL)
+            data = score_xml(arr)
+            alters = [int(a.text) for a in ET.fromstring(data).iter("alter")]
+            self.assertTrue(all(abs(a) <= 1 for a in alters), "в нотах не должно быть дубль-знаков")
+            if LET is not None and SCHEMA.exists():
+                schema = LET.XMLSchema(LET.parse(str(SCHEMA)))
+                self.assertTrue(schema.validate(LET.fromstring(data.split(b"\n", 2)[2])), str(schema.error_log)[:300])
+            for p in arr.parts:
+                part_xml(arr, p.id)
+                if start % 64 == 0:
+                    part_pdf(arr, p.id)
+            harm = [h.findtext("root/root-step") + (h.findtext("root/root-alter") or "")
+                    for h in ET.fromstring(data).iter("harmony")]
+            self.assertTrue(all(not a.endswith(("2", "-2")) for a in harm), harm)
+        arr = arrange(["A#7"] * 16, "swing", NO_TPT)
+        alto = ET.fromstring(part_xml(arr, "asx"))
+        h = next(alto.iter("harmony"))
+        self.assertEqual((h.findtext("root/root-step"), h.findtext("root/root-alter")), ("G", None))
+        bundle(arr)
+        score_pdf(arr)
+
+    def test_empty_chord_is_error_with_bar_number(self):
+        chords = list(S.DEFAULT_CHORDS)
+        chords[6] = "   "
+        with self.assertRaisesRegex(ArrangeError, "Такт 7: аккорд не указан"):
+            arrange(chords)
+
+    def test_ghost_notes_in_parentheses(self):
+        arr = arrange(None, "funk", FULL)
+        root = ET.fromstring(part_xml(arr, "drs"))
+        heads = [n.find("notehead") for n in root.iter("note") if n.find("unpitched") is not None]
+        ghosts = [h for h in heads if h is not None and h.get("parentheses") == "yes"]
+        self.assertGreaterEqual(len(ghosts), 20)
+        self.assertTrue(all(h.text == "normal" for h in ghosts))
+        # ghost всегда на линии малого барабана (C5), обычный малый — без скобок
+        for n in root.iter("note"):
+            h = n.find("notehead")
+            if h is not None and h.get("parentheses") == "yes":
+                self.assertEqual(n.findtext("unpitched/display-step") + n.findtext("unpitched/display-octave"), "C5")
+        snare_plain = [n for n in root.iter("note") if n.findtext("unpitched/display-step") == "C"
+                       and n.find("notehead") is None]
+        self.assertGreaterEqual(len(snare_plain), 20)
+
+
 if __name__ == "__main__":
     unittest.main()

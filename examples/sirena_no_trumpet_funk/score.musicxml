@@ -6314,6 +6314,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -6404,6 +6405,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -6510,6 +6512,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -6612,6 +6615,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -6716,6 +6720,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -6806,6 +6811,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -6912,6 +6918,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -7014,6 +7021,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -7118,6 +7126,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -7208,6 +7217,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -7314,6 +7324,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -7416,6 +7427,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -7520,6 +7532,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -7610,6 +7623,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -7916,6 +7930,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8006,6 +8021,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8112,6 +8128,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8214,6 +8231,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8318,6 +8336,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8408,6 +8427,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8514,6 +8534,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8616,6 +8637,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8720,6 +8742,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8810,6 +8833,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -8916,6 +8940,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -9018,6 +9043,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -9122,6 +9148,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
@@ -9212,6 +9239,7 @@
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
+        <notehead parentheses="yes">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>

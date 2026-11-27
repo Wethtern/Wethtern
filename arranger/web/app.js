@@ -131,8 +131,9 @@ function renderChords() {
       <div class="mel" title="мелодия (концертный строй)">♪ ${state.config.melodyBars[i]}</div>`;
     const inp = d.querySelector("input");
     const commit = () => {
+      // Пустое поле тоже фиксируем: сервер вернёт ошибку по такту, и экспорт не уйдёт со старым аккордом.
       const v = inp.value.trim().replace(/♭/g, "b").replace(/♯/g, "#");
-      if (v && v !== state.chords[i]) {
+      if (v !== state.chords[i]) {
         state.chords[i] = v;
         rearrange();
       }
@@ -179,6 +180,10 @@ function tick() {
 }
 
 async function download(kind, part) {
+  if (!state.arrangement) {
+    $("#status").textContent = "исправьте гармонию перед экспортом";
+    return;
+  }
   const q = new URLSearchParams({ kind });
   if (part) q.set("part", part);
   $("#status").textContent = "готовлю файл…";

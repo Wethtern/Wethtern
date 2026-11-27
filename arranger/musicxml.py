@@ -125,8 +125,9 @@ def _note(measure, it: NItem, pid: str, drums: bool):
             _sub(n, "accidental", it.accidentals[k])
         if drums:
             _sub(n, "stem", "up")
-            if it.heads[k] != "normal":
-                _sub(n, "notehead", it.heads[k])
+            paren = bool(it.parens and it.parens[k])
+            if it.heads[k] != "normal" or paren:
+                _sub(n, "notehead", it.heads[k], parentheses="yes" if paren else None)
         if k == 0:
             for lvl in sorted(it.beams):
                 _sub(n, "beam", it.beams[lvl], number=lvl)

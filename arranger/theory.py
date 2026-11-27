@@ -36,7 +36,7 @@ class Pitch:
 
     @property
     def name(self) -> str:
-        acc = {-2: "bb", -1: "b", 0: "", 1: "#", 2: "##"}[self.alter]
+        acc = {-2: "bb", -1: "b", 0: "", 1: "#", 2: "##"}.get(self.alter, "?")
         return f"{STEPS[self.step]}{acc}{self.octave}"
 
     def __str__(self) -> str:  # pragma: no cover - для отладки
@@ -193,17 +193,29 @@ class Chord:
     def scale_tone(self, degree_iv) -> tuple[int, int]:
         return self.interval_pc(degree_iv)
 
+    def transposed(self, steps: int, semis: int) -> "Chord":
+        """Аккорд в строе инструмента; дубль-диезы/бемоли в символе заменяются энгармонически (F## -> G)."""
+        r = simplify(Pitch(self.root_step, self.root_alter, 4).transpose(steps, semis), True)
+        b = simplify(Pitch(self.bass_step, self.bass_alter, 4).transpose(steps, semis), True)
+        slash = (self.bass_step, self.bass_alter) != (self.root_step, self.root_alter)
+        sym = pc_name(r.step, r.alter) + self.symbol_suffix + (f"/{pc_name(b.step, b.alter)}" if slash else "")
+        return Chord(sym, r.step, r.alter, self.quality, b.step, b.alter)
+
     def transposed_symbol(self, steps: int, semis: int) -> str:
-        r = Pitch(self.root_step, self.root_alter, 4).transpose(steps, semis)
-        s = pc_name(r.step, r.alter) + self.symbol_suffix
-        if (self.bass_step, self.bass_alter) != (self.root_step, self.root_alter):
-            b = Pitch(self.bass_step, self.bass_alter, 4).transpose(steps, semis)
-            s += "/" + pc_name(b.step, b.alter)
-        return s
+        return self.transposed(steps, semis).symbol
 
     @property
     def symbol_suffix(self) -> str:
         return "" if self.quality == "maj" else self.quality
+
+
+def simplify(p: Pitch, symbols: bool = False) -> Pitch:
+    """Убирает дубль-знаки (F## -> G, Ebb -> D); для символов аккордов ещё B#/E#/Cb/Fb -> C/F/B/E."""
+    while abs(p.alter) > 1:
+        p = Pitch(p.step, p.alter, p.octave).transpose(1 if p.alter > 0 else -1, 0)
+    if symbols and ((p.alter == 1 and p.step in (2, 6)) or (p.alter == -1 and p.step in (0, 3))):
+        p = p.transpose(1 if p.alter > 0 else -1, 0)
+    return p
 
 
 def pc_name(step: int, alter: int) -> str:
@@ -217,16 +229,17 @@ def pretty(symbol: str) -> str:
 
 def parse_chord(sym: str) -> Chord:
     s = sym.strip().replace("♭", "b").replace("♯", "#")
-    m = re.fullmatch(r"([A-G])(b|#)?([^/]*)(?:/([A-G])(b|#)?)?", s)
+    m = re.fullmatch(r"([A-G])(bb|b|##|#)?([^/]*)(?:/([A-G])(bb|b|##|#)?)?", s)
     if not m:
         raise ValueError(f"Не удалось разобрать аккорд «{sym}»")
     q = m.group(3)
     q = ALIASES.get(q, q)
     if q not in QUALITIES:
         raise ValueError(f"Неизвестный тип аккорда «{m.group(3)}» в «{sym}»")
-    rs, ra = STEPS.index(m.group(1)), {None: 0, "b": -1, "#": 1}[m.group(2)]
+    acc = {None: 0, "b": -1, "bb": -2, "#": 1, "##": 2}
+    rs, ra = STEPS.index(m.group(1)), acc[m.group(2)]
     if m.group(4):
-        bs, ba = STEPS.index(m.group(4)), {None: 0, "b": -1, "#": 1}[m.group(5)]
+        bs, ba = STEPS.index(m.group(4)), acc[m.group(5)]
     else:
         bs, ba = rs, ra
     norm = pc_name(rs, ra) + ("" if q == "maj" else q) + (f"/{pc_name(bs, ba)}" if m.group(4) else "")
@@ -236,6 +249,8 @@ def parse_chord(sym: str) -> Chord:
 def parse_bar_chords(text: str) -> list[Chord]:
     """Строка такта: один аккорд на весь такт или два (по половине такта)."""
     parts = text.split()
-    if not 1 <= len(parts) <= 2:
-        raise ValueError("В такте должен быть один или два аккорда")
+    if not parts:
+        raise ValueError("аккорд не указан")
+    if len(parts) > 2:
+        raise ValueError("в такте должен быть один или два аккорда")
     return [parse_chord(p) for p in parts]
