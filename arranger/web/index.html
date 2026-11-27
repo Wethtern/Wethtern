@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аранжировщик — прототип</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1 id="title">Аранжировщик</h1>
+    <div class="sub" id="subtitle">прототип · духовой состав</div>
+  </div>
+  <div class="styles" role="radiogroup" aria-label="Стиль">
+    <button class="seg" data-style="swing" aria-pressed="true">Свинг</button>
+    <button class="seg" data-style="funk" aria-pressed="false">Фанк</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel transport">
+    <button id="playAll" class="primary">▶ Весь состав</button>
+    <button id="stop">■ Стоп</button>
+    <div class="progress"><div id="progressBar"></div></div>
+    <span id="status" class="muted">готово</span>
+  </section>
+
+  <div id="warnings" class="warnings" hidden></div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Состав</h2>
+        <div class="presets" id="presets"></div>
+      </div>
+      <table class="lineup">
+        <thead><tr><th></th><th>Инструмент</th><th>Роль</th><th>Слушать</th><th>Экспорт партии</th></tr></thead>
+        <tbody id="lineup"></tbody>
+      </table>
+      <p class="hint">Если трубы нет, мелодию автоматически берёт следующий инструмент (альт → тенор → тромбон…), фоны строятся ниже мелодии.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Гармония по тактам</h2>
+        <button id="resetChords" class="small">Сбросить</button>
+      </div>
+      <div class="chords" id="chords"></div>
+      <p class="hint">Один аккорд на такт или два через пробел (по полтакта): <code>Cm7 F7</code>. Типы: 6, maj7, m, m7, m6, 7, 9, 13, 7b9, 7sus4, m7b5, dim7, aug, слэш-аккорды <code>C7/E</code>. Мелодия при смене гармонии не меняется. Гармония задаётся в концертном строе.</p>
+      <datalist id="chordList"></datalist>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Экспорт</h2>
+    <div class="exports">
+      <button data-export="score-xml" class="primary">Партитура MusicXML (Sibelius)</button>
+      <button data-export="score-pdf">Партитура PDF</button>
+      <button data-export="zip">Всё одним ZIP (партитура + партии PDF/MusicXML)</button>
+      <button data-export="midi">MIDI</button>
+    </div>
+    <p class="hint">В Sibelius: <b>File → Open</b> → файл <code>.musicxml</code> → подтвердить инструменты → <b>File → Save</b> сохранит <code>.sib</code>. Ноты записаны в строе инструментов (с транспозицией), партии и многотактовые паузы Sibelius соберёт сам.</p>
+  </section>
+</main>
+
+<script src="synth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

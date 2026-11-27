@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.w3.org/1999/xlink" attributeFormDefault="qualified">
+<xs:attribute name="href" type="xs:anyURI"/><xs:attribute name="type" type="xs:token"/><xs:attribute name="role" type="xs:string"/><xs:attribute name="title" type="xs:string"/><xs:attribute name="show" type="xs:token"/><xs:attribute name="actuate" type="xs:token"/>
+</xs:schema>
